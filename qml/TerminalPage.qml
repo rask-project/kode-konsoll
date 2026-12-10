@@ -2,7 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl
 import QtQuick.Layouts
+import QtQuick.Templates as T
 
 import Rask.Controls
 import Rask.Platform
@@ -57,28 +59,83 @@ Item {
                 id: tabBar
 
                 Layout.fillWidth: true
-                Layout.preferredHeight: 30
+                Layout.preferredHeight: 26
                 orientation: ListView.Horizontal
-                spacing: 6
+                spacing: 2
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 model: page.tabs
                 currentIndex: page.tabs.current
                 highlightMoveDuration: 0
 
-                // Konsoll's tabs: a pill, × at the left (Rask's TabStripButton).
-                delegate: TabStripButton {
+                // Kode's tabs (as the Agent page's): × at the left, as macOS's.
+                delegate: T.AbstractButton {
                     id: tab
 
                     required property int index
-                    required property var model
+                    required property string title
 
-                    width: Math.min(200, Math.max(100, (tabBar.width - tabBar.spacing * (tabBar.count - 1)) / Math.max(1, tabBar.count)))
+                    readonly property bool current: tab.index === page.tabs.current
+
+                    width: Math.min(180, Math.max(80, tabRow.implicitWidth + 12))
                     height: tabBar.height
-                    title: tab.model.title
-                    active: tab.index === page.tabs.current
+                    hoverEnabled: true
                     onClicked: page.tabs.current = tab.index
-                    onCloseRequested: page.tabs.close(tab.index)
+
+                    background: Rectangle {
+                        radius: 7
+                        color: tab.current ? Qt.alpha(SystemColors.label, 0.12) : tab.hovered ? Qt.alpha(SystemColors.label, 0.06) : "transparent"
+                    }
+                    contentItem: Item {
+                        RowLayout {
+                            id: tabRow
+
+                            anchors.fill: parent
+                            anchors.leftMargin: 3
+                            anchors.rightMargin: 9
+                            spacing: 4
+
+                            T.AbstractButton {
+                                id: closeButton
+
+                                implicitWidth: 20
+                                implicitHeight: 20
+                                opacity: tab.hovered || tab.current ? 1 : 0
+                                hoverEnabled: true
+                                onClicked: page.tabs.close(tab.index)
+
+                                background: Rectangle {
+                                    radius: 5
+                                    color: closeButton.hovered ? Qt.alpha(SystemColors.label, closeButton.down ? 0.18 : 0.12) : "transparent"
+                                }
+                                contentItem: Item {
+                                    IconImage {
+                                        anchors.centerIn: parent
+                                        name: "xmark"
+                                        sourceSize.width: 10
+                                        sourceSize.height: 10
+                                        color: SystemColors.secondaryLabel
+                                    }
+                                }
+
+                                HelpTag {
+                                    text: qsTr("Close Terminal")
+                                }
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                text: tab.title
+                                elide: Text.ElideMiddle
+                                horizontalAlignment: Text.AlignHCenter
+                                font.pixelSize: 11
+                                color: tab.current ? SystemColors.label : SystemColors.secondaryLabel
+                            }
+                        }
+                    }
+
+                    HelpTag {
+                        text: tab.title
+                    }
                 }
             }
             BarButton {
