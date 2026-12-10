@@ -77,7 +77,8 @@ Item {
                 currentIndex: page.tabs.current
                 highlightMoveDuration: 0
 
-                // Kode's tabs (as the Agent page's): × at the left, as macOS's.
+                // Kode's tabs (as the Agent page's): the title edge to edge; on hover × at the left, as
+                // macOS's, the title cut short beside it.
                 delegate: T.AbstractButton {
                     id: tab
 
@@ -86,21 +87,26 @@ Item {
 
                     readonly property bool current: tab.index === page.tabs.current
 
-                    width: Math.min(180, Math.max(80, tabRow.implicitWidth + 12))
+                    width: Math.min(180, Math.max(80, titleLabel.implicitWidth + 18))
                     height: tabBar.height
                     hoverEnabled: true
                     onClicked: page.tabs.current = tab.index
 
                     background: Rectangle {
                         radius: 7
-                        color: Qt.alpha(SystemColors.label, tab.current ? 0.14 : tab.hovered ? 0.09 : 0.05)
+                        color: Qt.alpha(SystemColors.label, tab.current ? 0.14 : tabHover.hovered ? 0.09 : 0.05)
+                    }
+
+                    // Over the × too: a handler is not blocked by the button.
+                    HoverHandler {
+                        id: tabHover
                     }
                     contentItem: Item {
                         RowLayout {
                             id: tabRow
 
                             anchors.fill: parent
-                            anchors.leftMargin: 3
+                            anchors.leftMargin: closeButton.visible ? 3 : 9
                             anchors.rightMargin: 9
                             spacing: 4
 
@@ -109,7 +115,7 @@ Item {
 
                                 implicitWidth: 20
                                 implicitHeight: 20
-                                opacity: tab.hovered || tab.current ? 1 : 0
+                                visible: tabHover.hovered
                                 hoverEnabled: true
                                 onClicked: page.tabs.close(tab.index)
 
@@ -140,9 +146,11 @@ Item {
                                 }
                             }
                             Label {
+                                id: titleLabel
+
                                 Layout.fillWidth: true
                                 text: tab.title
-                                elide: Text.ElideMiddle
+                                elide: Text.ElideRight
                                 horizontalAlignment: Text.AlignHCenter
                                 font.pixelSize: 11
                                 color: tab.current ? SystemColors.label : SystemColors.secondaryLabel
