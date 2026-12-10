@@ -1,0 +1,3 @@
+[submodule "external/konsoll"]
+	path = external/konsoll
+	url = https://github.com/rask-project/konsoll

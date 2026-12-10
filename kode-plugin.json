@@ -1,0 +1,66 @@
+{
+  "id": "konsoll",
+  "name": "Konsoll",
+  "version": "0.1.0",
+  "description": "A terminal in Kode's panel: Konsoll's, in the window's folder, here or on its host.",
+  "repository": "https://github.com/rask-project/kode-konsoll",
+  "license": "MIT",
+  "sdk": "1.17",
+  "module": "KodePlugins.Konsoll",
+  "icon": "apple.terminal",
+  "service": "Service",
+  "activation": {
+    "commands": ["konsoll.show", "konsoll.new", "konsoll.openHere"]
+  },
+  "contributes": {
+    "panelPages": [
+      {
+        "component": "TerminalPage",
+        "title": "Terminal",
+        "icon": "apple.terminal",
+        "at": "bottom"
+      }
+    ],
+    "commands": [
+      {
+        "id": "konsoll.show",
+        "title": "Show Terminal",
+        "icon": "apple.terminal",
+        "menu": "View",
+        "shortcut": "Meta+`"
+      },
+      {
+        "id": "konsoll.new",
+        "title": "New Terminal",
+        "icon": "plus",
+        "menu": "View",
+        "shortcut": "Meta+Shift+`"
+      },
+      {
+        "id": "konsoll.openHere",
+        "title": "Open in Terminal",
+        "icon": "apple.terminal",
+        "menu": "sidebar/context"
+      }
+    ],
+    "settings": [
+      {
+        "key": "cursorShape",
+        "title": "Cursor",
+        "type": "choice",
+        "default": "block",
+        "options": [
+          { "value": "block", "title": "Block" },
+          { "value": "underline", "title": "Underline" },
+          { "value": "bar", "title": "Bar" }
+        ]
+      },
+      {
+        "key": "cursorBlink",
+        "title": "Blinking cursor",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  }
+}
