@@ -10,7 +10,8 @@ Kode's `docs/PLUGINS.md`, section 11 and stage P11.
   it to the right one): the window's folder's terminals as tabs — Kode's, as the Agent page's, × at the left as macOS's, no title above
   them —,
   + for a new one, × (or the right-click menu's Close Terminal) ends one; a shell that
-  exits takes its tab. The terminals run on while the page is hidden and
+  exits takes its tab. The last one closed hides the panel; showing the page
+  again (its button, ⌃`) starts a new one. The terminals run on while the page is hidden and
   while Kode runs.
 - **Where they run**: in the window's folder — on an `ssh://` folder, on its
   host, through Kode's own connection to it (SDK 1.17's

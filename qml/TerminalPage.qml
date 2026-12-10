@@ -31,6 +31,16 @@ Item {
             page.tabs.add();
     }
 
+    // The last one closed (or its shell exited): the panel hides, as VS Code's.
+    Connections {
+        function onCountChanged() {
+            if (page.tabs.count === 0)
+                page.Plugin.hidePage("TerminalPage", page.folder);
+        }
+
+        target: page.tabs
+    }
+
     Connections {
         function onSettingChanged(key: string) {
             if (key === "cursorShape")
@@ -259,27 +269,6 @@ Item {
                                 onTriggered: page.tabs.close(slot.index)
                             }
                         }
-                    }
-                }
-            }
-
-            // None left (their shells exited): a new one on request.
-            ColumnLayout {
-                anchors.centerIn: parent
-                visible: page.tabs.count === 0
-                spacing: 10
-
-                Label {
-                    Layout.alignment: Qt.AlignHCenter
-                    text: qsTr("No Terminal")
-                    color: SystemColors.secondaryLabel
-                }
-                Button {
-                    Layout.alignment: Qt.AlignHCenter
-                    text: qsTr("New Terminal")
-                    onClicked: {
-                        page.tabs.add();
-                        page.tabs.askFocus();
                     }
                 }
             }

@@ -91,11 +91,13 @@ public:
     void decorateFiles(const QUrl &, const QList<FileDecoration> &) override {}
     void setProblems(const QString &, const QUrl &, const QList<Problem> &) override {}
     void clearProblems(const QString &) override {}
-    [[nodiscard]] PluginInfo pluginFor(const QUrl &) const override { return {}; }
+    [[nodiscard]] PluginInfo pluginFor(const QUrl &) const override { return {.id = u"konsoll"_s}; }
     [[nodiscard]] QObject *service(const QString &) const override { return nullptr; }
     void setBadge(const QString &, const QUrl &, const QString &) override {}
     void setContext(const QString &, const QString &) override {}
     void showPage(const QString &) override {}
+    void hidePage(const QString &place, const QUrl &folder) override { hidden = place + u' ' + folder.toString(); }
+    QString hidden;
     void registerCommand(Command &) override {}
 };
 
@@ -176,6 +178,11 @@ void TestPage::showsAFoldersTerminal()
     QVERIFY(QMetaObject::invokeMethod(tabs, "close", Q_ARG(qint32, 0)));
     QCOMPARE(tabs->property("count").toInt(), 1);
     QTRY_VERIFY(findByType(page, "TerminalView") != nullptr);
+
+    // The last one closed: the page hidden in its folder's windows.
+    QVERIFY(m_host.hidden.isEmpty());
+    QVERIFY(QMetaObject::invokeMethod(tabs, "close", Q_ARG(qint32, 0)));
+    QCOMPARE(m_host.hidden, u"konsoll/TerminalPage "_s + QUrl::fromLocalFile(folder.path()).toString());
 }
 
 QTEST_MAIN(TestPage)
