@@ -7,7 +7,7 @@ integration (Konsoll's `terminal/` library, `Konsoll.Terminal`). The plan:
 Kode's `docs/PLUGINS.md`, section 11 and stage P11.
 
 - **The Terminal page** (the bottom panel; a right click on its button moves
-  it to the right one): the window's folder's terminals as tabs — Kode's, as the Agent page's, the title edge to edge, × at the left on hover
+  it to the right one): the window's folder's terminals as tabs — Kode's, as the Agent page's, the title edge to edge, × at the left (the current tab's, others' on hover)
   as macOS's, no title above
   them —,
   + for a new one, × (or the right-click menu's Close Terminal) ends one; a shell that

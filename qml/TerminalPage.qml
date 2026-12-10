@@ -77,7 +77,7 @@ Item {
                 currentIndex: page.tabs.current
                 highlightMoveDuration: 0
 
-                // Kode's tabs (as the Agent page's): the title edge to edge; on hover × at the left, as
+                // Kode's tabs (as the Agent page's): the title edge to edge; × at the left (the current one's, else on hover), as
                 // macOS's, the title cut short beside it.
                 delegate: T.AbstractButton {
                     id: tab
@@ -115,7 +115,7 @@ Item {
 
                                 implicitWidth: 20
                                 implicitHeight: 20
-                                visible: tabHover.hovered
+                                visible: tab.current || tabHover.hovered
                                 hoverEnabled: true
                                 onClicked: page.tabs.close(tab.index)
 
