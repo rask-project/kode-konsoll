@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.impl
 import QtQuick.Layouts
 import QtQuick.Templates as T
 
@@ -108,13 +107,21 @@ Item {
                                     radius: 5
                                     color: closeButton.hovered ? Qt.alpha(SystemColors.label, closeButton.down ? 0.18 : 0.12) : "transparent"
                                 }
+                                // The ×, two strokes: crisp at any scale (an SF Symbol is not square).
                                 contentItem: Item {
-                                    IconImage {
-                                        anchors.centerIn: parent
-                                        name: "xmark"
-                                        sourceSize.width: 10
-                                        sourceSize.height: 10
-                                        color: SystemColors.secondaryLabel
+                                    Repeater {
+                                        model: [45, -45]
+
+                                        Rectangle {
+                                            required property int modelData
+
+                                            anchors.centerIn: parent
+                                            width: 9
+                                            height: 1.5
+                                            radius: 0.75
+                                            rotation: modelData
+                                            color: SystemColors.secondaryLabel
+                                        }
                                     }
                                 }
 
