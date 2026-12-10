@@ -93,7 +93,7 @@ Item {
 
                     background: Rectangle {
                         radius: 7
-                        color: tab.current ? Qt.alpha(SystemColors.label, 0.12) : tab.hovered ? Qt.alpha(SystemColors.label, 0.06) : "transparent"
+                        color: Qt.alpha(SystemColors.label, tab.current ? 0.14 : tab.hovered ? 0.09 : 0.05)
                     }
                     contentItem: Item {
                         RowLayout {
