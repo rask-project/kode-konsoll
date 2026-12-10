@@ -2,9 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.impl
 import QtQuick.Layouts
-import QtQuick.Templates as T
 
 import Rask.Controls
 import Rask.Platform
@@ -45,101 +43,42 @@ Item {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.topMargin: 6
-        spacing: 4
+        anchors.topMargin: 5
+        spacing: 2
 
         // The tabs, then a new one.
         RowLayout {
             Layout.fillWidth: true
-            Layout.leftMargin: 8
-            Layout.rightMargin: 8
-            spacing: 2
+            Layout.leftMargin: 6
+            Layout.rightMargin: 6
+            spacing: 6
 
             ListView {
                 id: tabBar
 
                 Layout.fillWidth: true
-                Layout.preferredHeight: 26
+                Layout.preferredHeight: 30
                 orientation: ListView.Horizontal
-                spacing: 2
+                spacing: 6
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 model: page.tabs
                 currentIndex: page.tabs.current
                 highlightMoveDuration: 0
 
-                delegate: T.AbstractButton {
+                // Konsoll's tabs: a pill, × at the left (Rask's TabStripButton).
+                delegate: TabStripButton {
                     id: tab
 
                     required property int index
-                    required property string title
+                    required property var model
 
-                    readonly property bool current: tab.index === page.tabs.current
-
-                    width: Math.min(180, Math.max(72, tabRow.implicitWidth + 16))
-                    height: 26
-                    hoverEnabled: true
+                    width: Math.min(200, Math.max(100, (tabBar.width - tabBar.spacing * (tabBar.count - 1)) / Math.max(1, tabBar.count)))
+                    height: tabBar.height
+                    title: tab.model.title
+                    active: tab.index === page.tabs.current
                     onClicked: page.tabs.current = tab.index
-
-                    background: Rectangle {
-                        radius: 7
-                        color: tab.current ? Qt.alpha(SystemColors.label, 0.12) : tab.hovered ? Qt.alpha(SystemColors.label, 0.06) : "transparent"
-                    }
-                    contentItem: Item {
-                        RowLayout {
-                            id: tabRow
-
-                            anchors.fill: parent
-                            anchors.leftMargin: 8
-                            anchors.rightMargin: 4
-                            spacing: 5
-
-                            IconImage {
-                                name: "apple.terminal"
-                                sourceSize.width: 12
-                                sourceSize.height: 12
-                                color: tab.current ? SystemColors.label : SystemColors.secondaryLabel
-                            }
-                            Label {
-                                Layout.fillWidth: true
-                                text: tab.title
-                                elide: Text.ElideRight
-                                font.pixelSize: 11
-                                color: tab.current ? SystemColors.label : SystemColors.secondaryLabel
-                            }
-                            T.AbstractButton {
-                                id: closeButton
-
-                                implicitWidth: 16
-                                implicitHeight: 16
-                                opacity: tab.hovered || tab.current ? 1 : 0
-                                hoverEnabled: true
-                                onClicked: page.tabs.close(tab.index)
-
-                                background: Rectangle {
-                                    radius: 4
-                                    color: closeButton.hovered ? Qt.alpha(SystemColors.label, 0.12) : "transparent"
-                                }
-                                contentItem: Item {
-                                    IconImage {
-                                        anchors.centerIn: parent
-                                        name: "xmark"
-                                        sourceSize.width: 8
-                                        sourceSize.height: 8
-                                        color: SystemColors.secondaryLabel
-                                    }
-                                }
-
-                                HelpTag {
-                                    text: qsTr("Close Terminal")
-                                }
-                            }
-                        }
-                    }
-
-                    HelpTag {
-                        text: tab.title
-                    }
+                    onCloseRequested: page.tabs.close(tab.index)
                 }
             }
             BarButton {

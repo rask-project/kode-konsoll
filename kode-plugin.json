@@ -18,7 +18,8 @@
         "component": "TerminalPage",
         "title": "Terminal",
         "icon": "apple.terminal",
-        "at": "bottom"
+        "at": "bottom",
+        "titled": false
       }
     ],
     "commands": [

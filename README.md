@@ -7,8 +7,9 @@ integration (Konsoll's `terminal/` library, `Konsoll.Terminal`). The plan:
 Kode's `docs/PLUGINS.md`, section 11 and stage P11.
 
 - **The Terminal page** (the bottom panel; a right click on its button moves
-  it to the right one): the window's folder's terminals as tabs, + for a new
-  one, × (or the right-click menu's Close Terminal) ends one; a shell that
+  it to the right one): the window's folder's terminals as tabs — Konsoll's,
+  pills with × at the left (Rask's `TabStripButton`), no title above them —,
+  + for a new one, × (or the right-click menu's Close Terminal) ends one; a shell that
   exits takes its tab. The terminals run on while the page is hidden and
   while Kode runs.
 - **Where they run**: in the window's folder — on an `ssh://` folder, on its
