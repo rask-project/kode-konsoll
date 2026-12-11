@@ -138,6 +138,10 @@ void TestPage::showsAFoldersTerminal()
     // The plugin's library loaded by the engine, Konsoll.Terminal inside it.
     QQmlComponent component{&engine};
     component.loadFromModule("KodePlugins.Konsoll", "TerminalPage");
+    // Rask's plugins are Kode's: a released SDK has only their types (a Kode build tree's has them).
+    if (component.errorString().contains(u"rask_"_s)) {
+        QSKIP("Rask's QML plugins are not in this SDK.");
+    }
     QVERIFY2(component.isReady(), qPrintable(component.errorString()));
 
     const QTemporaryDir folder;
