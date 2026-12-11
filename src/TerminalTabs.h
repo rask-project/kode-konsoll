@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ShellStart.h"
+
 #include <QAbstractListModel>
 #include <QUrl>
 #include <QtQmlIntegration/qqmlintegration.h>
@@ -54,6 +56,8 @@ public:
     Q_INVOKABLE void add(const QUrl &folder = {});
     // A new terminal in `target`, a folder, or a file's folder.
     Q_INVOKABLE void openAt(const QUrl &target);
+    // A new terminal running `script`, a file of this Mac, by sh (konsoll.run); false: not one.
+    Q_INVOKABLE bool run(const QUrl &script);
     // Ends the terminal at `index`: its shell gets SIGHUP.
     Q_INVOKABLE void close(qint32 index);
     Q_INVOKABLE void askFocus();
@@ -77,6 +81,7 @@ private:
         QString name;
     };
 
+    void startTab(const ShellStart &start, const QUrl &where);
     [[nodiscard]] qint32 rowOf(const konsoll::TerminalBackend *backend) const;
     void remove(qint32 row);
     void setError(const QString &error);

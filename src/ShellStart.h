@@ -24,6 +24,9 @@ struct ShellStart {
 // folder. None when a host's folder has no command (a host Kode does not know).
 [[nodiscard]] std::optional<ShellStart> shellStartFor(const QUrl &folder, const QString &hostCommand);
 
+// A script of this Mac run by sh (konsoll.run: the Agents' sign-in), from the home folder.
+[[nodiscard]] ShellStart scriptStart(const QString &path);
+
 // Whether the terminal takes a key Kode's menus have a shortcut for (Qt's
 // ShortcutOverride): every key but ⌘'s, which stay the app's (⌘C, ⌘K, ⌘W…),
 // so ⌃D, ⌃I, ⌃G, ⌥ and F-keys reach the shell; ⌃Tab (Kode's switcher) and

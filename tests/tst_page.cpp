@@ -41,8 +41,8 @@ public:
     }
     void list(const QUrl &, const QObject *, Listed done) override { done(std::unexpected{QString{}}); }
     void trash(const QUrl &, const QObject *, Written done) override { done(std::unexpected{QString{}}); }
-    void diffLines(const QString &, const QString &, const QObject *, std::function<void(QList<LineChange>)> done)
-        override
+    void
+    diffLines(const QString &, const QString &, const QObject *, std::function<void(QList<LineChange>)> done) override
     {
         done({});
     }

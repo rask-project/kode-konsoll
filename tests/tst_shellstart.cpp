@@ -3,6 +3,7 @@
 #include <QTest>
 
 using namespace Qt::StringLiterals;
+using kode::plugins::terminal::scriptStart;
 using kode::plugins::terminal::shellStartFor;
 using kode::plugins::terminal::takesKey;
 
@@ -13,6 +14,7 @@ class TestShellStart : public QObject
 private slots:
     void startsWhereTheFolderIs();
     void takesTheShellsKeys();
+    void runsAScript();
 };
 
 void TestShellStart::startsWhereTheFolderIs()
@@ -54,6 +56,13 @@ void TestShellStart::takesTheShellsKeys()
     QVERIFY(!takesKey(Qt::Key_S, Qt::ControlModifier | Qt::MetaModifier));
     QVERIFY(!takesKey(Qt::Key_Tab, Qt::MetaModifier));
     QVERIFY(!takesKey(Qt::Key_QuoteLeft, Qt::MetaModifier));
+}
+
+void TestShellStart::runsAScript()
+{
+    const auto start{scriptStart(u"/tmp/it's here/sign-in.command"_s)};
+    QVERIFY(start.directory.isEmpty());
+    QCOMPARE(start.command, u"exec /bin/sh '/tmp/it'\\''s here/sign-in.command'"_s);
 }
 
 QTEST_GUILESS_MAIN(TestShellStart)

@@ -74,10 +74,24 @@ void TerminalTabs::add(const QUrl &folder)
         setError(tr("Kode is not connected to %1.").arg(where.host()));
         return;
     }
+    startTab(*start, where);
+}
+
+bool TerminalTabs::run(const QUrl &script)
+{
+    if (!script.isLocalFile()) {
+        return false;
+    }
+    startTab(scriptStart(script.toLocalFile()), m_folder);
+    return true;
+}
+
+void TerminalTabs::startTab(const ShellStart &start, const QUrl &where)
+{
     setError({});
     auto session{std::make_unique<konsoll::TerminalSession>()};
-    session->setWorkingDirectory(start->directory);
-    session->setCommand(start->command);
+    session->setWorkingDirectory(start.directory);
+    session->setCommand(start.command);
     konsoll::TerminalBackend *const backend{session->backend()};
     // A ⌘clicked file opens in Kode (line and column 1-based, 0: none).
     backend->setFileLinksHandled(true);

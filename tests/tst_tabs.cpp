@@ -1,6 +1,7 @@
 #include "TerminalTabs.h"
 #include "Terminals.h"
 
+#include <QFile>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -17,6 +18,7 @@ private slots:
     void keepsAFoldersTerminals();
     void closesATerminalAndItsTab();
     void dropsATabWhoseShellExits();
+    void runsAScriptInATab();
 };
 
 void TestTabs::keepsAFoldersTerminals()
@@ -75,6 +77,25 @@ void TestTabs::dropsATabWhoseShellExits()
     QVERIFY(QMetaObject::invokeMethod(backend, "writeText", Q_ARG(QString, u"exit\r"_s)));
     QTRY_COMPARE_WITH_TIMEOUT(tabs->count(), 0, 15000);
     QCOMPARE(tabs->current(), -1);
+}
+
+void TestTabs::runsAScriptInATab()
+{
+    Terminals terminals;
+    TerminalTabs *const tabs{terminals.at({})};
+    const QTemporaryDir folder;
+    const QString script{folder.filePath(u"run.command"_s)};
+    const QString mark{folder.filePath(u"ran"_s)};
+    QFile file{script};
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    file.write("touch '" + mark.toUtf8() + "'\n");
+    file.close();
+    QVERIFY(!tabs->run(QUrl{u"ssh://box/run.command"_s}));
+    QVERIFY(tabs->run(QUrl::fromLocalFile(script)));
+    QCOMPARE(tabs->count(), 1);
+    // It ends with the script: its tab goes.
+    QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(mark), 15000);
+    QTRY_COMPARE_WITH_TIMEOUT(tabs->count(), 0, 15000);
 }
 
 QTEST_MAIN(TestTabs)

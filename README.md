@@ -14,6 +14,9 @@ Kode's `docs/PLUGINS.md`, section 11 and stage P11.
   exits takes its tab. The last one closed hides the panel; showing the page
   again (its button, ⌃`) starts a new one. The terminals run on while the page is hidden and
   while Kode runs.
+- **For other plugins**: `konsoll.run`, a script of this Mac in a new tab
+  (Kode's `Workspace.runCommand()`, SDK 1.18): the Agents plugin's sign-in
+  opens here instead of Terminal.
 - **Where they run**: in the window's folder — on an `ssh://` folder, on its
   host, through Kode's own connection to it (SDK 1.17's
   `Workspace.shellCommand()`: no second sign-in).

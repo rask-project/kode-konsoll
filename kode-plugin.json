@@ -1,7 +1,7 @@
 {
   "id": "konsoll",
   "name": "Konsoll",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A terminal in Kode's panel: Konsoll's, in the window's folder, here or on its host.",
   "repository": "https://github.com/rask-project/kode-konsoll",
   "license": "MIT",
@@ -10,7 +10,7 @@
   "icon": "apple.terminal",
   "service": "Service",
   "activation": {
-    "commands": ["konsoll.show", "konsoll.new", "konsoll.openHere"]
+    "commands": ["konsoll.show", "konsoll.new", "konsoll.openHere", "konsoll.run"]
   },
   "contributes": {
     "panelPages": [

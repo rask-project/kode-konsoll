@@ -17,6 +17,13 @@ std::optional<ShellStart> shellStartFor(const QUrl &folder, const QString &hostC
     return ShellStart{.directory = {}, .command = hostCommand};
 }
 
+ShellStart scriptStart(const QString &path)
+{
+    QString quoted{path};
+    quoted.replace(QLatin1Char('\''), QStringLiteral("'\\''"));
+    return ShellStart{.directory = {}, .command = QStringLiteral("exec /bin/sh '") + quoted + QLatin1Char('\'')};
+}
+
 bool takesKey(qint32 key, Qt::KeyboardModifiers modifiers) noexcept
 {
     // On macOS Qt's ControlModifier is ⌘ and MetaModifier the Control key.
