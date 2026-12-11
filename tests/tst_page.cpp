@@ -147,10 +147,11 @@ void TestPage::showsAFoldersTerminal()
     const QTemporaryDir folder;
     QQuickWindow window;
     window.resize(800, 400);
-    std::unique_ptr<QObject> made{
-        component.createWithInitialProperties({{u"folder"_s, QUrl::fromLocalFile(folder.path())}})
-    };
+    // Made first, its folder given after, as Kode's panel does (a Binding on the Loader's item).
+    std::unique_ptr<QObject> made{component.create()};
     QVERIFY2(made != nullptr, qPrintable(component.errorString()));
+    auto *const home{made->property("tabs").value<QObject *>()};
+    made->setProperty("folder", QUrl::fromLocalFile(folder.path()));
     auto *const page{qobject_cast<QQuickItem *>(made.get())};
     page->setParentItem(window.contentItem());
     page->setSize(window.size());
@@ -159,7 +160,10 @@ void TestPage::showsAFoldersTerminal()
     // Shown with none: one starts, in Konsoll's view.
     auto *const tabs{page->property("tabs").value<QObject *>()};
     QVERIFY(tabs != nullptr);
-    QCOMPARE(tabs->property("count").toInt(), 1);
+    QVERIFY(tabs != home);
+    QTRY_COMPARE(tabs->property("count").toInt(), 1);
+    // None in the home folder's list, which the page had before its folder.
+    QCOMPARE(home->property("count").toInt(), 0);
     QTRY_VERIFY(findByType(page, "TerminalView") != nullptr);
     QQuickItem *const view{findByType(page, "TerminalView")};
     auto *const input{view->property("inputItem").value<QQuickItem *>()};

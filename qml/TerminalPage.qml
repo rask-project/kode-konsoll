@@ -25,11 +25,15 @@ Item {
     property string cursorSetting: String(page.Plugin.setting("cursorShape"))
     property bool cursorBlink: page.Plugin.setting("cursorBlink") === true
 
-    // Shown with none: one starts, as a terminal's panel does.
-    Component.onCompleted: {
+    function startIfNone() {
         if (page.tabs.count === 0)
             page.tabs.add();
     }
+
+    // Shown with none: one starts, as a terminal's panel does — once Kode has
+    // given the page its folder (a binding set after the page is made).
+    Component.onCompleted: Qt.callLater(page.startIfNone)
+    onTabsChanged: Qt.callLater(page.startIfNone)
 
     // The last one closed (or its shell exited): the panel hides, as VS Code's.
     Connections {
