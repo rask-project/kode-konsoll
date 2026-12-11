@@ -30,9 +30,15 @@ Item {
             page.tabs.add();
     }
 
-    // Shown with none: one starts, as a terminal's panel does — once Kode has
-    // given the page its folder (a binding set after the page is made).
-    Component.onCompleted: Qt.callLater(page.startIfNone)
+    function showUp() {
+        page.startIfNone();
+        page.tabs.askFocus();
+    }
+
+    // Shown: the focus in its terminal, one started when there is none, as a
+    // terminal's panel does — once Kode has given the page its folder (a
+    // binding set after the page is made).
+    Component.onCompleted: Qt.callLater(page.showUp)
     onTabsChanged: Qt.callLater(page.startIfNone)
 
     // The last one closed (or its shell exited): the panel hides, as VS Code's.

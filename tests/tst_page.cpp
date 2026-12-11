@@ -168,6 +168,9 @@ void TestPage::showsAFoldersTerminal()
     QQuickItem *const view{findByType(page, "TerminalView")};
     auto *const input{view->property("inputItem").value<QQuickItem *>()};
     QVERIFY(input != nullptr);
+    // Shown: the focus in the terminal, not left where it was.
+    QTRY_VERIFY(input->hasActiveFocus());
+    QVERIFY(!tabs->property("focusAsked").toBool());
 
     // ⌃D is the shell's before Kode's menus; ⌘C stays theirs.
     QKeyEvent control{QEvent::ShortcutOverride, Qt::Key_D, Qt::MetaModifier};
