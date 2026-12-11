@@ -7,6 +7,7 @@ import QtQuick.Templates as T
 
 import Rask.Controls
 import Rask.Platform
+import Rask.Window
 
 import Kode.Sdk
 import Konsoll.Terminal
@@ -102,9 +103,13 @@ Item {
                     hoverEnabled: true
                     onClicked: page.tabs.current = tab.index
 
-                    background: Rectangle {
+                    background: GlassSurface {
                         radius: 7
-                        color: Qt.alpha(SystemColors.label, tab.current ? 0.14 : tabHover.hovered ? 0.09 : 0.05)
+                        // The current tab denser, washed with the accent, as Rask's TabStripButton.
+                        density: tab.current ? 1.3 : 1
+                        tint: SystemColors.controlAccent
+                        tintStrength: tab.current ? 0.15 : 0
+                        borderColor: tab.current ? Qt.alpha(SystemColors.controlAccent, 0.5) : Qt.alpha(SystemColors.label, tabHover.hovered ? 0.18 : 0.10)
                     }
 
                     // Over the × too: a handler is not blocked by the button.
