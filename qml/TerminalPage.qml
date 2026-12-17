@@ -101,7 +101,12 @@ Item {
                     width: Math.min(180, Math.max(80, titleLabel.implicitWidth + 18))
                     height: tabBar.height
                     hoverEnabled: true
-                    onClicked: page.tabs.current = tab.index
+                    // The focus to its terminal, ready for typing: the tab never keeps it.
+                    focusPolicy: Qt.NoFocus
+                    onClicked: {
+                        page.tabs.current = tab.index;
+                        page.tabs.askFocus();
+                    }
 
                     background: GlassSurface {
                         radius: 7
@@ -132,7 +137,11 @@ Item {
                                 implicitHeight: 20
                                 visible: tab.current || tabHover.hovered
                                 hoverEnabled: true
-                                onClicked: page.tabs.close(tab.index)
+                                focusPolicy: Qt.NoFocus
+                                onClicked: {
+                                    page.tabs.close(tab.index);
+                                    page.tabs.askFocus();
+                                }
 
                                 background: Rectangle {
                                     radius: 5
